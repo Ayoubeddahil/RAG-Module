@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer un compte — Gestion PDF</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-icon">👤</div>
+      <div>
+        <h1>Gestion PDF</h1>
+        <p class="auth-subtitle">Création d'un compte utilisateur</p>
+      </div>
+    </div>
+
+    <div class="auth-heading">
+      <h2>Créer un compte</h2>
+      <p>Votre compte sera créé avec le rôle <strong>Utilisateur</strong>.</p>
+    </div>
+
+    <form id="register-form" class="auth-form">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" name="username" required minlength="3" maxlength="50" autocomplete="username" placeholder="Choisissez un nom d'utilisateur">
+
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="6 caractères minimum">
+
+      <label for="confirm-password">Confirmer le mot de passe</label>
+      <input id="confirm-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Retapez votre mot de passe">
+
+      <button class="primary-btn" type="submit">Créer mon compte</button>
+      <p id="register-status" class="status" aria-live="polite"></p>
+    </form>
+
+    <div class="auth-links single-link">
+      <span>Vous avez déjà un compte ?</span>
+      <a href="{{ url_for('login_user_page') }}">Se connecter</a>
+    </div>
+  </main>
+
+<script>
+document.getElementById("register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = document.getElementById("register-status");
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
+
+  if (password !== confirmPassword) {
+    status.textContent = "Les deux mots de passe ne correspondent pas.";
+    status.className = "status error";
+    return;
+  }
+
+  try {
+    const res = await fetch("{{ url_for('register') }}", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        username: document.getElementById("username").value.trim(),
+        password
+      })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      status.textContent = "Compte créé avec succès. Redirection vers la connexion…";
+      status.className = "status success";
+      setTimeout(() => {
+        window.location.href = "{{ url_for('login_user_page') }}";
+      }, 900);
+      return;
+    }
+
+    status.textContent = data.error || "Impossible de créer le compte.";
+    status.className = "status error";
+  } catch (error) {
+    status.textContent = "Impossible de contacter le serveur.";
+    status.className = "status error";
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "description": "MODÈLE à compléter par l'équipe pour le vrai corpus (OpenStax, MIT OCW). Pour chaque question, ouvrez le PDF, notez le nom exact du fichier tel qu'il apparaît dans l'application et les pages où se trouve la réponse. Visez 30 à 40 questions : ~60 % factuelles, 15 % synthèse, 15 % suivi, 10 % hors corpus/pièges. Les questions en français sur des documents en anglais testent la recherche multilingue de e5.",
+  "questions": [
+    {"id": "C01", "type": "factuelle", "question": "Qui a popularisé le terme « computer science » et en quelle année ?",
+     "expected_doc": "Introduction_to_Computer_Science-WEB.pdf", "expected_pages": [], "expected_keywords": ["Forsythe", "1961"],
+     "note": "OpenStax Introduction to Computer Science, section 1.1 — compléter la page"},
+    {"id": "C02", "type": "factuelle", "question": "Qu'est-ce que la distance entre documents présentée dans le premier cours de 6.006 ?",
+     "expected_doc": "lec1.pdf", "expected_pages": [], "expected_keywords": [],
+     "note": "MIT 6.006 Spring 2008, cours 1 — compléter pages et mots-clés"},
+    {"id": "C03", "type": "suivi",
+     "history": [{"role": "user", "content": "Qu'est-ce qu'un tas binaire ?"},
+                 {"role": "assistant", "content": "…réponse obtenue au tour précédent…"}],
+     "question": "Quelle est la complexité de l'insertion ?",
+     "expected_doc": "", "expected_pages": [], "expected_keywords": ["log n"]},
+    {"id": "C04", "type": "hors_corpus", "question": "Quel est le prix d'un iPhone aujourd'hui ?", "expect_refusal": true}
+  ]
+}

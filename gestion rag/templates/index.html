@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gestion Documentaire PDF — Assistant RAG</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="topbar">
+  <div><h1>📄 Gestion Documentaire PDF</h1><p>Consultation des documents et assistant de questions-réponses</p></div>
+  <div class="account"><span id="account-label"></span><span id="role-badge" class="role-badge"></span><button id="logout-btn">Déconnexion</button></div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="card">
+      <h2>Charger un document</h2>
+      <form id="upload-form">
+        <label for="file-input" class="dropzone" id="dropzone"><span id="dropzone-text">Cliquer ou glisser un fichier PDF ou PPTX ici</span></label>
+        <input type="file" id="file-input" name="file" accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden required>
+        <label for="category-input">Catégorie (optionnel)</label>
+        <input type="text" id="category-input" placeholder="ex : Sécurité, Qualité, RH...">
+        <button type="submit" id="upload-btn">Téléverser</button>
+        <p id="upload-status" class="status"></p>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Filtrer</h2>
+      <label for="search-input">Recherche par nom</label><input type="text" id="search-input" placeholder="Rechercher un document...">
+      <label for="category-filter">Catégorie</label><select id="category-filter"><option value="">Toutes les catégories</option></select>
+    </section>
+    <section class="card permissions-card">
+      <h3>Vos permissions</h3><p id="permission-text"></p>
+    </section>
+  </aside>
+
+  <section class="file-list-panel">
+    <div class="section-heading"><h2>Documents (<span id="file-count">0</span>)</h2></div>
+    <div id="file-list" class="file-list"></div>
+  </section>
+
+  <section class="viewer-panel">
+    <h2 id="viewer-title">Aperçu</h2>
+    <div id="viewer-empty" class="viewer-empty">Sélectionnez un document pour l'afficher ici.</div>
+    <iframe id="pdf-viewer" class="pdf-viewer" hidden></iframe>
+  </section>
+
+  <section id="admin-panel" class="admin-panel" hidden>
+    <div class="admin-header"><div><h2>🛡️ Administration</h2><p>Gestion des utilisateurs et des rôles</p></div></div>
+    <div id="users-list"></div>
+  </section>
+</main>
+
+<!-- Chat assistant -->
+<button id="chat-toggle" class="chat-toggle" aria-label="Ouvrir l'assistant">💬</button>
+
+<div id="chatbox" class="chatbox hidden" aria-label="Assistant">
+  <div class="chat-header">
+    <div>
+      <strong>🤖 Assistant documentaire</strong>
+      <span id="chat-status">Vérification du modèle…</span>
+    </div>
+    <div class="chat-header-actions">
+      <button id="chat-new" class="chat-icon-btn" title="Nouvelle conversation" aria-label="Nouvelle conversation">↺</button>
+      <button id="chat-expand" class="chat-icon-btn" title="Agrandir" aria-label="Agrandir">⤢</button>
+      <button id="chat-close" class="chat-close" aria-label="Fermer">×</button>
+    </div>
+  </div>
+
+  <div class="chat-scope">
+    <label><input type="checkbox" id="chat-scope-doc" disabled> Limiter au document affiché <span id="chat-scope-name"></span></label>
+  </div>
+
+  <div id="chat-messages" class="chat-messages"></div>
+
+  <div class="chat-suggestions">
+    <button type="button" data-message="De quoi parlent les documents disponibles ?">🗂 Résumé</button>
+    <button type="button" data-message="Peux-tu détailler davantage ?">➕ Détailler</button>
+    <button type="button" data-message="Donne un exemple tiré des documents.">💡 Exemple</button>
+  </div>
+
+  <form id="chat-form" class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Posez une question sur vos documents…" autocomplete="off" maxlength="1000">
+    <button type="submit" id="chat-send" aria-label="Envoyer">➤</button>
+  </form>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>

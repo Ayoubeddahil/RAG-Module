@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion administrateur — Gestion PDF</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-card auth-card-admin">
+    <div class="auth-brand">
+      <div class="auth-icon">🛡️</div>
+      <div>
+        <h1>Gestion PDF</h1>
+        <p class="auth-subtitle">Espace administrateur</p>
+      </div>
+    </div>
+
+    <div class="auth-heading">
+      <h2>Connexion administrateur</h2>
+      <p>Accédez à la gestion complète des documents et des utilisateurs.</p>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" name="username" required autocomplete="username" placeholder="Compte administrateur">
+
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe">
+
+      <button class="primary-btn" type="submit">Se connecter</button>
+      <p id="login-status" class="status" aria-live="polite"></p>
+    </form>
+
+    <div class="auth-divider"><span>ou</span></div>
+    <a class="secondary-link" href="{{ url_for('login_user_page') }}">← Retour à la connexion utilisateur</a>
+  </main>
+
+<script>
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = document.getElementById("login-status");
+  status.textContent = "";
+
+  try {
+    const res = await fetch("{{ url_for('login') }}", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value,
+        login_type: "admin"
+      })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      window.location.href = "{{ url_for('index') }}";
+      return;
+    }
+
+    status.textContent = data.error || "Accès administrateur refusé.";
+    status.className = "status error";
+  } catch (error) {
+    status.textContent = "Impossible de contacter le serveur.";
+    status.className = "status error";
+  }
+});
+</script>
+</body>
+</html>

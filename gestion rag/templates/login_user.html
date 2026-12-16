@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion utilisateur — Gestion PDF</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-icon">📄</div>
+      <div>
+        <h1>Gestion PDF</h1>
+        <p class="auth-subtitle">Espace utilisateur</p>
+      </div>
+    </div>
+
+    <div class="auth-heading">
+      <h2>Connexion</h2>
+      <p>Connectez-vous pour accéder à vos documents.</p>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label for="username">Nom d'utilisateur</label>
+      <input id="username" name="username" required autocomplete="username" placeholder="Votre nom d'utilisateur">
+
+      <label for="password">Mot de passe</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Votre mot de passe">
+
+      <button class="primary-btn" type="submit">Se connecter</button>
+      <p id="login-status" class="status" aria-live="polite"></p>
+    </form>
+
+    <div class="auth-links">
+      <span>Vous n'avez pas encore de compte ?</span>
+      <a href="{{ url_for('register_page') }}">Créer un compte</a>
+    </div>
+
+    <div class="auth-divider"><span>ou</span></div>
+    <a class="secondary-link" href="{{ url_for('admin_login_page') }}">🛡️ Connexion administrateur</a>
+  </main>
+
+<script>
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = document.getElementById("login-status");
+  status.textContent = "";
+
+  try {
+    const res = await fetch("{{ url_for('login') }}", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value,
+        login_type: "user"
+      })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      window.location.href = "{{ url_for('index') }}";
+      return;
+    }
+
+    status.textContent = data.error || "Nom d'utilisateur ou mot de passe incorrect.";
+    status.className = "status error";
+  } catch (error) {
+    status.textContent = "Impossible de contacter le serveur.";
+    status.className = "status error";
+  }
+});
+</script>
+</body>
+</html>

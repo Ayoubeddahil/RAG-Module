@@ -1,0 +1,21 @@
+# Application web
+Flask>=3.0
+Werkzeug>=3.0
+
+# Membre 1 : ingestion
+pymupdf>=1.24          # extraction PDF + rendu des pages pour l'OCR
+python-pptx>=1.0       # extraction PPTX
+pytesseract>=0.3.10    # OCR (nécessite le binaire Tesseract, voir README)
+Pillow>=10.0
+sentence-transformers>=3.0   # multilingual-e5-base (télécharge ~1,1 Go au premier lancement)
+
+# Membre 2 : recherche et LLM
+chromadb>=0.5
+requests>=2.31         # API HTTP d'Ollama
+
+# Collecte des fiches matières (scripts/scrape_courses_to_pdf.py)
+beautifulsoup4>=4.12
+reportlab>=4.0
+
+# Tests
+pytest>=8.0
